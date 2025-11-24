@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Portal</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* CSS কোড এখানে */
+        :root {
+            --primary-color: #007bff;
+            --primary-hover-color: #0056b3;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            
+            /* Light Mode Variables */
+            --bg-color-light: #f0f2f5;
+            --card-bg-light: #ffffff;
+            --text-color-light: #333;
+            --subtext-color-light: #666;
+            --border-color-light: #dddfe2;
+            --shadow-color-light: rgba(0, 0, 0, 0.1);
+
+            /* Dark Mode Variables */
+            --bg-color-dark: #121212;
+            --card-bg-dark: #1e1e1e;
+            --text-color-dark: #e0e0e0;
+            --subtext-color-dark: #a0a0a0;
+            --border-color-dark: #444;
+            --shadow-color-dark: rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color-light);
+            color: var(--text-color-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            --bg-color-light: var(--bg-color-dark);
+            --card-bg-light: var(--card-bg-dark);
+            --text-color-light: var(--text-color-dark);
+            --subtext-color-light: var(--subtext-color-dark);
+            --border-color-light: var(--border-color-dark);
+            --shadow-color-light: var(--shadow-color-dark);
+        }
+
+        .theme-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-color-light);
+        }
+
+        .container {
+            background-color: var(--card-bg-light);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow-color-light);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            transition: background-color 0.3s;
+        }
+        
+        .hidden {
+            display: none;
+        }
+
+        /* Login Page Styles */
+        #login-container h1 {
+            margin-bottom: 25px;
+            color: var(--text-color-light);
+            font-weight: 700;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--subtext-color-light);
+        }
+
+        #passwordInput {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 1px solid var(--border-color-light);
+            background-color: var(--bg-color-light);
+            color: var(--text-color-light);
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        #passwordInput:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover-color);
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            margin-top: 15px;
+            height: 20px;
+            font-weight: 600;
+        }
+        
+        /* Home Page Styles */
+        #home-container h1 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        /* Circular Timer Styles */
+        .timer-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+        }
+
+        .timer-container svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .timer-bg {
+            fill: none;
+            stroke: var(--border-color-light);
+            stroke-width: 10;
+        }
+
+        .timer-progress {
+            fill: none;
+            stroke: var(--primary-color);
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        #timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-color-light);
+        }
+
+        #result-display {
+            font-size: 6rem;
+            font-weight: 700;
+            margin-top: 20px;
+            padding: 20px;
+            border: 3px dashed var(--border-color-light);
+            border-radius: 10px;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        /* Footer Styles */
+        footer {
+            margin-top: 30px;
+            color: var(--subtext-color-light);
+            font-size: 14px;
+        }
+        
+        .creator-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .creator-img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Theme Switcher -->
+    <div id="theme-switcher" class="theme-switcher">
+        <i class="fas fa-sun"></i>
+    </div>
+
+    <!-- Login Container -->
+    <div id="login-container" class="container">
+        <h1>Login to Access</h1>
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="passwordInput" placeholder="Enter Password">
+        </div>
+        <button onclick="checkPassword()">Login</button>
+        <p id="errorMessage" class="error-message"></p>
+    </div>
+
+    <!-- Homepage Container -->
+    <div id="home-container" class="container hidden">
+        <h1>Welcome to the Dashboard</h1>
+        
+        <div class="timer-container">
+            <svg>
+                <circle class="timer-bg" cx="75" cy="75" r="65"></circle>
+                <circle id="timer-progress" class="timer-progress" cx="75" cy="75" r="65"></circle>
+            </svg>
+            <div id="timer-text">30s</div>
+        </div>
+
+        <div id="result-display">
+            <!-- Big/Small text will appear here -->
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="creator-info">
+            <img src="https://ik.imagekit.io/ubdzcqpss/IMG_20251124_180500_445.jpg" alt="Creator Photo" class="creator-img">
+            <p>Creator: SAJID_NX_CEO</p>
+        </div>
+        <p>Powered by SAJID_NX_CEO AI 99.9% Accuracy</p>
+        <p>
+            <a href="https://t.me/SAJID_NX_CEO" target="_blank">
+                <i class="fab fa-telegram-plane"></i> Contact for any problem
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        // JavaScript Code
+        const loginContainer = document.getElementById('login-container');
+        const homeContainer = document.getElementById('home-container');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMessage = document.getElementById('errorMessage');
+        const resultDisplay = document.getElementById('result-display');
+        const themeSwitcher = document.getElementById('theme-switcher');
+        
+        // Timer elements
+        const timerText = document.getElementById('timer-text');
+        const timerProgress = document.getElementById('timer-progress');
+        const radius = timerProgress.r.baseVal.value;
+        const circumference = 2 * Math.PI * radius;
+        timerProgress.style.strokeDasharray = circumference;
+
+        const TIME_LIMIT = 30;
+        let countdown = TIME_LIMIT;
+        let timerInterval;
+
+        // Password Check Function
+        function checkPassword() {
+            // Password '1111' is obfuscated using Base64. btoa('1111') -> 'MTExMQ=='
+            const correctPasswordHash = 'MTExMQ==';
+            const enteredPassword = passwordInput.value;
+
+            if (btoa(enteredPassword) === correctPasswordHash) {
+                loginContainer.classList.add('hidden');
+                homeContainer.classList.remove('hidden');
+                startHomepage();
+            } else {
+                errorMessage.textContent = 'Incorrect Password! Please try again.';
+                passwordInput.value = '';
+            }
+        }
+
+        passwordInput.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Homepage Logic
+        function startHomepage() {
+            updateRandomText();
+            resetTimer();
+        }
+
+        function updateRandomText() {
+            const isBig = Math.random() < 0.5;
+            if (isBig) {
+                resultDisplay.textContent = 'Big';
+                resultDisplay.style.color = 'var(--success-color)';
+            } else {
+                resultDisplay.textContent = 'Small';
+                resultDisplay.style.color = 'var(--danger-color)';
+            }
+        }
+
+        function setProgress(percent) {
+            const offset = circumference - (percent / 100) * circumference;
+            timerProgress.style.strokeDashoffset = offset;
+        }
+        
+        function resetTimer() {
+            clearInterval(timerInterval);
+            countdown = TIME_LIMIT;
+            timerText.textContent = `${countdown}s`;
+            setProgress(100);
+            startTimer();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                countdown--;
+                timerText.textContent = `${countdown}s`;
+                setProgress((countdown / TIME_LIMIT) * 100);
+
+                if (countdown <= 0) {
+                    updateRandomText();
+                    resetTimer();
+                }
+            }, 1000);
+        }
+
+        // Theme Switcher Logic
+        themeSwitcher.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            themeSwitcher.innerHTML = isDarkMode ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            // Save theme preference
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        });
+
+        // Check for saved theme preference on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeSwitcher.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+    </script>
+
+</body>
+</html>
